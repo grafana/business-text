@@ -29,6 +29,33 @@ describe('plugin', () => {
     expect(plugin).toBeInstanceOf(PanelPlugin);
   });
 
+  describe('Fit content support', () => {
+    /**
+     * Load module with own @grafana/data instance
+     * @param setFitContentSupport
+     */
+    const loadModule = (setFitContentSupport?: jest.Mock) =>
+      jest.isolateModules(() => {
+        const { PanelPlugin: IsolatedPanelPlugin } = jest.requireActual('@grafana/data');
+        if (setFitContentSupport) {
+          IsolatedPanelPlugin.prototype.setFitContentSupport = setFitContentSupport;
+        }
+        jest.requireActual('./module');
+      });
+
+    it('Should enable fit content if supported by Grafana', () => {
+      const setFitContentSupport = jest.fn();
+
+      loadModule(setFitContentSupport);
+
+      expect(setFitContentSupport).toHaveBeenCalledTimes(1);
+    });
+
+    it('Should not fail if fit content is not supported by Grafana', () => {
+      expect(() => loadModule()).not.toThrow();
+    });
+  });
+
   it('Should add inputs', () => {
     /**
      * Supplier

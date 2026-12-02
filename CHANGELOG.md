@@ -6,6 +6,13 @@ are documented in this file.
 This changelog follows the [Keep a Changelog](https://keepachangelog.com/en/1.0.0/) format and adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Added
+
+- Added support for auto-sizing the panel to its content ("fit content") in auto grid dashboard layouts.
+  Requires Grafana 13.3 or later with the `grafana.dashboardsAutoHeightPanels` feature toggle enabled.
+
 ## [6.3.1] - 2026-11-03
 
 ### Project Updates
