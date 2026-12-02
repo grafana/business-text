@@ -21,6 +21,13 @@ import { getMigratedOptions } from './migration';
 import { EditorType, PanelOptions } from './types';
 
 /**
+ * Panel Plugin with fit content support, added in Grafana 13.3
+ */
+type FitContentPanelPlugin = PanelPlugin<PanelOptions> & {
+  setFitContentSupport?: (supports?: boolean) => unknown;
+};
+
+/**
  * Panel Plugin
  */
 export const plugin = new PanelPlugin<PanelOptions>(TextPanel)
@@ -184,3 +191,9 @@ export const plugin = new PanelPlugin<PanelOptions>(TextPanel)
 
     return builder;
   });
+
+/**
+ * Size to content in auto grid layouts (grafana.dashboardsAutoHeightPanels).
+ * The method is provided by the host Grafana only since 13.3, so skip it on older versions.
+ */
+(plugin as FitContentPanelPlugin).setFitContentSupport?.();

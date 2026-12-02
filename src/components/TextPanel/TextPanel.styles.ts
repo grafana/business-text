@@ -10,6 +10,19 @@ export const getStyles = (theme: GrafanaTheme2) => {
       display: flex;
       flex-direction: column;
     `,
+    /**
+     * Fit content: no fixed height, so the content defines the panel height
+     */
+    rootFit: css`
+      height: auto;
+    `,
+    content: css`
+      flex-grow: 1;
+      overflow: auto;
+    `,
+    contentFit: css`
+      height: auto;
+    `,
     frameSelect: css`
       padding: ${theme.spacing(1)};
     `,
