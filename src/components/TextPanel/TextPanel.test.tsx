@@ -262,6 +262,49 @@ describe('Panel', () => {
     });
   });
 
+  describe('Fit content', () => {
+    const replaceVariables = (str: string) => str;
+
+    it('Should use fixed panel height by default', async () => {
+      await act(async () =>
+        render(
+          getComponent({
+            options: { ...defaultOptions, defaultContent: 'hello' },
+            replaceVariables,
+            data: { series: [] } as any,
+            width: 200,
+            height: 100,
+          })
+        )
+      );
+
+      const panel = screen.getByTestId(TEST_IDS.panel.root);
+      expect(panel).toHaveStyle({ width: '200px', height: '100px' });
+      expect(panel.firstElementChild).toHaveStyle({ overflow: 'auto' });
+    });
+
+    it('Should size to content if fitContent enabled', async () => {
+      await act(async () =>
+        render(
+          getComponent({
+            options: { ...defaultOptions, defaultContent: 'hello' },
+            replaceVariables,
+            data: { series: [] } as any,
+            width: 200,
+            height: 100,
+            fitContent: true,
+          })
+        )
+      );
+
+      const panel = screen.getByTestId(TEST_IDS.panel.root);
+      expect(panel).toHaveStyle({ width: '200px', height: 'auto' });
+      expect(panel).not.toHaveStyle({ height: '100px' });
+      expect(panel.firstElementChild).not.toHaveStyle({ overflow: 'auto' });
+      expect(screen.getByTestId(TEST_IDS.text.content)).toBeInTheDocument();
+    });
+  });
+
   describe('Helpers execution', () => {
     const helpers = `
       const subscription = context.grafana.eventBus.subscribe('event', () => {});

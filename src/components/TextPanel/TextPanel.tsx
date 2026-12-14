@@ -14,7 +14,14 @@ import { getStyles } from './TextPanel.styles';
 /**
  * Properties
  */
-type Props = PanelProps<PanelOptions>;
+type Props = PanelProps<PanelOptions> & {
+  /**
+   * Size to content instead of the fixed panel height, provided by Grafana 13.3+
+   *
+   * @type {boolean}
+   */
+  fitContent?: boolean;
+};
 
 /**
  * Panel
@@ -29,6 +36,7 @@ export const TextPanel: React.FC<Props> = ({
   eventBus,
   replaceVariables,
   renderCounter,
+  fitContent = false,
 }) => {
   /**
    * States
@@ -131,8 +139,12 @@ export const TextPanel: React.FC<Props> = ({
         styles.root,
         css`
           width: ${width}px;
-          height: ${height}px;
-        `
+        `,
+        fitContent
+          ? styles.rootFit
+          : css`
+              height: ${height}px;
+            `
       )}
       data-testid={TEST_IDS.panel.root}
     >
@@ -142,10 +154,7 @@ export const TextPanel: React.FC<Props> = ({
           css`
             ${options.styles ? replaceVariables(options.styles, stylesScopedVars) : ''}
           `,
-          css`
-            flex-grow: 1;
-            overflow: auto;
-          `
+          fitContent ? styles.contentFit : styles.content
         )}
       >
         <Text

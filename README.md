@@ -24,6 +24,8 @@ template from the values of a dataset returned by a data source query.
 - Dynamic Text panel 4.X requires **Grafana 9.2** or **Grafana 10**.
 - Dynamic Text panel 2.X and 3.X require **Grafana 8.5** or **Grafana 9**.
 - Dynamic Text panel 1.X requires **Grafana 7**.
+- Auto-sizing the panel to its content ("fit content") requires **Grafana 13.3** or later with the
+  `grafana.dashboardsAutoHeightPanels` feature toggle enabled.
 
 ## Getting Started
 
